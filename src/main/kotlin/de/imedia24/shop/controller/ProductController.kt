@@ -36,4 +36,15 @@ class ProductController(private val productService: ProductService) {
         return ResponseEntity.ok(products);
 
     }
+
+    @GetMapping("/products/search", produces = ["application/json;charset=utf-8"])
+    fun searchProducts(
+        @RequestParam name: String?,
+        @RequestParam description: String?) : ResponseEntity<List<ProductResponse>> {
+        if (name.isNullOrBlank() && description.isNullOrBlank()) {
+            return ResponseEntity.badRequest().build()
+        }
+        val products = productService.searchProducts(name, description)
+        return ResponseEntity.ok(products);
+    }
 }
