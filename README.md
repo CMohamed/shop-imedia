@@ -14,3 +14,13 @@ These additional references should also help you:
 
 * [Gradle Build Scans – insights for your project's build](https://scans.gradle.com#gradle)
 
+## Run locally
+- Build: `./gradlew clean build`
+- Run: `./gradlew bootRun`
+
+## Swagger
+Swagger UI is available at `http://localhost:8080/swagger-ui/index.html` once the app is running.
+
+## Docker
+- Build image: `docker build -t imedia24-shop .`
+- Run container: `docker run -p 8080:8080 imedia24-shop`

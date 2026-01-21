@@ -24,6 +24,9 @@ data class ProductEntity(
     @Column(name = "price", nullable = false)
     val price: BigDecimal,
 
+    @Column(name = "stock", nullable = false)
+    val stock: Int,
+
     @UpdateTimestamp
     @Column(name = "created_at", nullable = false)
     val createdAt: ZonedDateTime,
@@ -31,4 +34,8 @@ data class ProductEntity(
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     val updatedAt: ZonedDateTime
-)
+) {
+    protected constructor() : this(
+        "", "", null, BigDecimal.ZERO, 0, ZonedDateTime.now(), ZonedDateTime.now()
+    )
+}

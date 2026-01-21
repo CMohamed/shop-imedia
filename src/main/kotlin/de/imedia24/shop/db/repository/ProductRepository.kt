@@ -8,4 +8,13 @@ import org.springframework.stereotype.Repository
 interface ProductRepository : CrudRepository<ProductEntity, String> {
 
     fun findBySku(sku: String): ProductEntity?
+
+    fun findByNameContainingIgnoreCase(name: String): List<ProductEntity>
+
+    fun findByDescriptionContainingIgnoreCase(description: String): List<ProductEntity>
+
+    fun findByNameContainingIgnoreCaseAndDescriptionContainingIgnoreCase(
+        name: String,
+        description: String
+    ): List<ProductEntity>
 }
