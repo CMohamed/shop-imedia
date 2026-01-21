@@ -34,4 +34,8 @@ data class ProductEntity(
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     val updatedAt: ZonedDateTime
-)
+) {
+    protected constructor() : this(
+        "", "", null, BigDecimal.ZERO, 0, ZonedDateTime.now(), ZonedDateTime.now()
+    )
+}
