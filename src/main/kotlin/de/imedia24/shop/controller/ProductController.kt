@@ -1,11 +1,15 @@
 package de.imedia24.shop.controller
 
+import de.imedia24.shop.domain.product.ProductCreateRequest
 import de.imedia24.shop.domain.product.ProductResponse
 import de.imedia24.shop.service.ProductService
 import org.slf4j.LoggerFactory
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import javax.websocket.server.PathParam
@@ -46,5 +50,15 @@ class ProductController(private val productService: ProductService) {
         }
         val products = productService.searchProducts(name, description)
         return ResponseEntity.ok(products);
+    }
+
+    @PostMapping("/product", consumes = ["application/json"], produces = ["application/json;charset=utf-8"])
+    fun createProduct(
+        @RequestBody request: ProductCreateRequest
+    ): ResponseEntity<ProductResponse> {
+        val created = productService.createProduct(request)
+            ?: return ResponseEntity.status(HttpStatus.CONFLICT).build()
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(created)
     }
 }

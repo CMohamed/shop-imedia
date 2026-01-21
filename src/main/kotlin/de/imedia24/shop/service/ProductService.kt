@@ -2,9 +2,11 @@ package de.imedia24.shop.service
 
 import de.imedia24.shop.db.entity.ProductEntity
 import de.imedia24.shop.db.repository.ProductRepository
+import de.imedia24.shop.domain.product.ProductCreateRequest
 import de.imedia24.shop.domain.product.ProductResponse
 import de.imedia24.shop.domain.product.ProductResponse.Companion.toProductResponse
 import org.springframework.stereotype.Service
+import java.time.ZonedDateTime
 
 @Service
 class ProductService(private val productRepository: ProductRepository) {
@@ -34,5 +36,24 @@ class ProductService(private val productRepository: ProductRepository) {
             products = productRepository.findByDescriptionContainingIgnoreCase(description)
         }
         return products.map { it.toProductResponse() }
+    }
+
+    fun createProduct(request: ProductCreateRequest): ProductResponse? {
+        if (productRepository.existsById(request.sku)) {
+            return null
+        }
+
+        val now = ZonedDateTime.now()
+        val entity = ProductEntity(
+            sku = request.sku,
+            name = request.name,
+            description = request.description,
+            price = request.price,
+            stock = request.stock ?: 0,
+            createdAt = now,
+            updatedAt = now
+        )
+
+        return productRepository.save(entity).toProductResponse()
     }
 }
