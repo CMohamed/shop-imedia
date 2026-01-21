@@ -5,6 +5,7 @@ import de.imedia24.shop.db.repository.ProductRepository
 import de.imedia24.shop.domain.product.ProductCreateRequest
 import de.imedia24.shop.domain.product.ProductResponse
 import de.imedia24.shop.domain.product.ProductResponse.Companion.toProductResponse
+import de.imedia24.shop.domain.product.ProductUpdateRequest
 import org.springframework.stereotype.Service
 import java.time.ZonedDateTime
 
@@ -55,5 +56,18 @@ class ProductService(private val productRepository: ProductRepository) {
         )
 
         return productRepository.save(entity).toProductResponse()
+    }
+
+    fun updateProductPartially(sku: String, request: ProductUpdateRequest): ProductResponse? {
+        val existing = productRepository.findBySku(sku) ?: return null
+        val updated = existing.copy(
+            name = request.name ?: existing.name,
+            description = request.description ?: existing.description,
+            price = request.price ?: existing.price,
+            stock = request.stock ?: existing.stock,
+            updatedAt = ZonedDateTime.now()
+        )
+
+        return productRepository.save(updated).toProductResponse()
     }
 }
