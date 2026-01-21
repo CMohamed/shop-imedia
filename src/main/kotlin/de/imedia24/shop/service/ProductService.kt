@@ -11,4 +11,12 @@ class ProductService(private val productRepository: ProductRepository) {
     fun findProductBySku(sku: String): ProductResponse? {
         return productRepository.findBySku(sku)?.toProductResponse()
     }
+
+    fun findProductsBySkus(skus: List<String>): List<ProductResponse> {
+        if (skus.isEmpty()) {
+            // we may return all products, but that could be a performance issue
+            return emptyList()
+        }
+        return productRepository.findAllById(skus).map { it.toProductResponse() }
+    }
 }

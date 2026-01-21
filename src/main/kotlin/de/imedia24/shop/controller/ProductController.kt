@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import javax.websocket.server.PathParam
 
@@ -26,5 +27,13 @@ class ProductController(private val productService: ProductService) {
         } else {
             ResponseEntity.ok(product)
         }
+    }
+
+    @GetMapping("/products", produces = ["application/json;charset=utf-8"])
+    fun findProductsBySkus(@RequestParam skus: List<String>) : ResponseEntity<List<ProductResponse>> {
+        logger.info("Request for products by $skus")
+        val products = productService.findProductsBySkus(skus)
+        return ResponseEntity.ok(products);
+
     }
 }
